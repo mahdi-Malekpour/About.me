@@ -1,609 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمدمهدی ملک‌پور | توسعه‌دهنده وب و ماشین لرنینگ</title>
-  <meta name="description" content="توسعه‌دهنده وب و ماشین لرنینگ | Python, Vue.js, FastAPI | پروژه‌های عملی AI" />
-  <!-- در بخش <head> سایت، بعد از <meta>ها قرار بدید -->
-<link rel="shortcut icon" href="profile-img.ico" type="image/x-icon">
-<link rel="icon" href="profile-img.ico" type="image/x-icon">
-  <!-- فونت -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <style>
-/* به جای لینک CDN، فایل فونت رو دانلود و داخل پروژه قرار بده */
-
-@font-face {
-  font-family: 'Vazir';
-  src: url('Vazir-Light.ttf');
-
-}
-    /* Reset ساده */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family:Vazir , sans-serif;
-      background: #f8fafc;
-      color: #334155;
-      line-height: 1.6;
-    }
-    
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-    
-    section {
-      padding: 4rem 0;
-    }
-    
-    h2 {
-      text-align: center;
-      font-size: 1.8rem;
-      color: #4f46e5;
-      margin-bottom: 2rem;
-      position: relative;
-      padding-bottom: 0.5rem;
-    }
-    
-    h2::after {
-      content: '';
-      position: absolute;
-      width: 60px;
-      height: 3px;
-      background: #4f46e5;
-      bottom: 0;
-      right: 50%;
-      transform: translateX(50%);
-    }
-    
-    /* هیرو - ساده و موبایل‌فرست */
-    .hero {
-      min-height: 90vh;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-    }
-    
-    .hero-content {
-      text-align: center;
-      width: 100%;
-    }
-    
-    .profile-img {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid white;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-      margin-bottom: 1.5rem;
-    }
-    
-    .hero h1 {
-      font-size: 2.2rem;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-    
-    .hero .title {
-      font-size: 1.2rem;
-      color: #4f46e5;
-      margin-bottom: 1rem;
-    }
-    
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto 2rem;
-      color: #64748b;
-      font-size: 1.1rem;
-    }
-    
-    .btn {
-      display: inline-block;
-      padding: 0.8rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      margin: 0.5rem;
-      transition: all 0.3s ease;
-    }
-    
-    .btn-primary {
-      background: #4f46e5;
-      color: white;
-    }
-    
-    .btn-primary:hover {
-      background: #4338ca;
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
-    }
-    
-    .btn-secondary {
-      background: transparent;
-      color: #4f46e5;
-      border: 2px solid #4f46e5;
-    }
-    
-    .btn-secondary:hover {
-      background: #4f46e5;
-      color: white;
-    }
-    
-    /* مهارت‌های واقعی شما */
-    .skills {
-      background: white;
-      border-radius: 15px;
-      padding: 2rem;
-      margin-top: 1rem;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    }
-    
-    .skill-category {
-      margin-bottom: 2rem;
-    }
-    
-    .skill-category h3 {
-      color: #4f46e5;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-    }
-    
-    .tag {
-      background: #e0e7ff;
-      color: #4f46e5;
-      padding: 0.5rem 1rem;
-      border-radius: 50px;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-    
-    /* مدرک‌ها */
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    
-    .cert-card {
-      background: white;
-      border-radius: 10px;
-      padding: 1.5rem;
-      text-align: center;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      transition: transform 0.3s ease;
-    }
-    
-    .cert-card:hover {
-      transform: translateY(-5px);
-    }
-    
-    .cert-img {
-      width: 100%;
-      height: 150px;
-      object-fit: contain;
-      margin-bottom: 1rem;
-      border-radius: 5px;
-      background: #f8fafc;
-      padding: 0.5rem;
-    }
-    
-    /* پروژه‌ها */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    
-    @media (min-width: 768px) {
-      .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    
-    .project-card {
-      background: white;
-      border-radius: 10px;
-      padding: 1.5rem;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    }
-    
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 1rem 0;
-    }
-    
-    /* تماس ساده */
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      max-width: 500px;
-      margin: 2rem auto 0;
-    }
-    
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-    }
-    
-    .contact-icon {
-      width: 45px;
-      height: 45px;
-      background: #4f46e5;
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-    }
-    
-    /* فوتر */
-    footer {
-      background: #1e293b;
-      color: white;
-      text-align: center;
-      padding: 2.5rem 0;
-      margin-top: 3rem;
-    }
-    
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin: 1.5rem 0;
-    }
-    
-    .social-link {
-      width: 40px;
-      height: 40px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      transition: all 0.3s ease;
-    }
-    
-    .social-link:hover {
-      background: #4f46e5;
-      transform: translateY(-3px);
-    }
-    
-    /* موبایل‌فرست واقعی */
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 1.8rem;
-      }
-      
-      .hero .title {
-        font-size: 1.1rem;
-      }
-      
-      section {
-        padding: 3rem 0;
-      }
-      
-      .certs-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .skill-tags {
-        justify-content: center;
-      }
-      
-      .contact-item {
-        flex-direction: column;
-        text-align: center;
-        padding: 1.5rem 1rem;
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .btn {
-        display: block;
-        margin: 0.5rem auto;
-        width: 80%;
-        max-width: 250px;
-      }
-      
-      .hero p {
-        font-size: 1rem;
-        padding: 0 1rem;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="وب‌سایت شخصی مهدی ملک‌پور؛ معرفی، مهارت‌ها، تجربه‌ها، پروژه‌ها و گواهی‌نامه‌ها.">
+  <title> محمد مهدی  ملک‌پور | وب‌سایت شخصی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- هیرو -->
-  <section class="hero">
-    <div class="container hero-content">
-      <!-- عکس پروفایل جدید خودت رو اینجا قرار بده -->
-      <img src="Prof_image.jpg" alt="محمدمهدی ملک‌پور" class="profile-img">
-      
-      <h1>محمدمهدی ملک‌پور</h1>
-      <p class="title">توسعه‌دهنده وب و ماشین لرنینگ</p>
-      
-      <p>
-        تمرکز روی پروژه‌های عملی پایتون و وب. تجربه در ساخت ربات‌های تلگرام با AI و مدل‌های تشخیص احساسات متن.
-      </p>
-      
-      <div>
-        <a href="#projects" class="btn btn-primary">پروژه‌های من</a>
-        <a href="#contact" class="btn btn-secondary">ارتباط با من</a>
-      </div>
-    </div>
-  </section>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="صفحه اصلی"><span class="brand-mark">م</span><span> محمدمهدی ملک‌پور</span></a>
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <a href="#about">درباره من</a><a href="#skills">مهارت‌ها</a><a href="#experience">تجربه‌ها</a><a href="#certificates">مدارک</a><a href="#contact">ارتباط</a>
+    </nav>
+    <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+  </header>
 
-  <!-- درباره من -->
-  <section class="container">
-    <h2>درباره من</h2>
-    <div class="skills">
-      <p style="margin-bottom: 1.5rem; text-align: center; font-size: 1.1rem;">
-        من محمدمهدی ملک‌پور هستم. توسعه‌دهنده‌ای که روی <strong>پروژه‌های عملی</strong> تمرکز دارم. 
-        از کدنویسی وب تا ساخت مدل‌های ساده ماشین لرنینگ برای حل مسائل واقعی.
-      </p>
-      
-      <div class="skill-category">
-        <h3><i class="fas fa-code"></i> توسعه وب</h3>
-        <div class="skill-tags">
-          <span class="tag">HTML5</span>
-          <span class="tag">CSS3</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Vue.js</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">REST APIs</span>
-        </div>
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow" data-fa="وب‌سایت شخصی" data-en="PERSONAL WEBSITE">وب‌سایت شخصی</p>
+        <h1 data-fa="سلام، من محمد مهدی ملک‌پور هستم." data-en="Hi, I'm Mahdi Malekpour.">سلام، من مهدی ملک‌پور هستم.</h1>
+        <p class="lead" data-fa="علاقه‌مند به یادگیری، فناوری، اقتصاد و دنیای کسب‌وکار." data-en="Interested in learning, technology, economics, and business.">علاقه‌مند به یادگیری، فناوری، اقتصاد و دنیای کسب‌وکار.</p>
+        <p class="intro" data-fa="اینجا فضایی است برای معرفی خودم، مهارت‌هایی که آموخته‌ام، تجربه‌ها و پروژه‌هایی که روی آن‌ها کار کرده‌ام و موضوعاتی که دنبال می‌کنم." data-en="This is a space to introduce myself, the skills I've learned, projects and experiences I've had, and the subjects I'm exploring.">اینجا فضایی است برای معرفی خودم، مهارت‌هایی که آموخته‌ام، تجربه‌ها و پروژه‌هایی که روی آن‌ها کار کرده‌ام و موضوعاتی که دنبال می‌کنم.</p>
+        <div class="hero-actions"><a class="btn primary" href="#about" data-fa="بیشتر درباره من" data-en="More about me">بیشتر درباره من</a><a class="btn secondary" href="#contact" data-fa="راه‌های ارتباطی" data-en="Get in touch">راه‌های ارتباطی</a></div>
       </div>
-      
-      <div class="skill-category">
-        <h3><i class="fas fa-robot"></i> پایتون و ماشین لرنینگ</h3>
-        <div class="skill-tags">
-          <span class="tag">Python</span>
-          <span class="tag">Machine Learning</span>
-          <span class="tag">scikit-learn</span>
-          <span class="tag">Telegram Bots</span>
-          <span class="tag">NLP پایه</span>
-          <span class="tag">FastAPI</span>
-        </div>
+      <div class="hero-side">
+        <div class="portrait-frame"><img class="profile-photo" src="assets/profile.png" alt=" محمد مهدی ملک‌پور"></div>
+        <div class="side-note"><span class="dot"></span><span data-fa="در مسیر یادگیری و تجربه‌اندوزی" data-en="Learning and gaining experience">در مسیر یادگیری و تجربه‌اندوزی</span></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- مدرک‌ها -->
-  <section class="container">
-    <h2>مدرک‌های من</h2>
-    <div class="certs-grid">
-      <div class="cert-card">
-        <!-- عکس مدرک اول -->
-        <img src="cert/Certificate-1.jpg" alt="مدرک پایتون" class="cert-img">
-        <h3>پایتون</h3>
-        <p>دوره آنلاین | ۲۰۲۶</p>
+    <section class="section" id="about">
+      <div class="section-heading"><p class="eyebrow" data-fa="آشنایی بیشتر" data-en="A LITTLE ABOUT ME">آشنایی بیشتر</p><h2 data-fa="درباره من" data-en="About me">درباره من</h2></div>
+      <div class="about-card">
+        <p data-fa="من مهدی ملک‌پور هستم. به یادگیری موضوعات تازه و تجربه‌کردن مسیرهای مختلف علاقه دارم. مدتی روی برنامه‌نویسی و طراحی وب کار کرده‌ام و در این مسیر با ابزارها و فناوری‌های مختلف آشنا شده‌ام. در کنار علاقه‌ام به فناوری، اقتصاد، مدیریت و تجارت هم از موضوعاتی هستند که دوست دارم بیشتر درباره‌شان یاد بگیرم و تجربه عملی کسب کنم." data-en="I'm Mahdi Malekpour. I enjoy learning new subjects and exploring different paths. I've spent time learning programming and web development, gaining experience with several tools and technologies. Alongside technology, economics, management, and commerce are subjects I want to understand better and explore through practical experience.">من مهدی ملک‌پور هستم. به یادگیری موضوعات تازه و تجربه‌کردن مسیرهای مختلف علاقه دارم. مدتی روی برنامه‌نویسی و طراحی وب کار کرده‌ام و در این مسیر با ابزارها و فناوری‌های مختلف آشنا شده‌ام. در کنار علاقه‌ام به فناوری، اقتصاد، مدیریت و تجارت هم از موضوعاتی هستند که دوست دارم بیشتر درباره‌شان یاد بگیرم و تجربه عملی کسب کنم.</p>
+        <p class="muted" data-fa="این وب‌سایت به‌مرور و متناسب با تجربه‌ها و آموخته‌های جدیدم به‌روزرسانی می‌شود." data-en="This website will be updated over time as I gain new skills and experiences.">این وب‌سایت به‌مرور و متناسب با تجربه‌ها و آموخته‌های جدیدم به‌روزرسانی می‌شود.</p>
       </div>
-      
-      <div class="cert-card">
-        <!-- عکس مدرک دوم -->
-        <img src="cert/Data_Science_Analytics.jpg" alt="مدرک علوم داده" class="cert-img">
-        <h3>علم داده | data since</h3>
-        <p>دوره آنلاین از شرکت HP 2026</p>
-      </div>
-      
-      <div class="cert-card">
-        <!-- عکس مدرک سوم -->
-        <img src="cert/1767599370-default.jpeg" alt="مدرک پایتون" class="cert-img">
-        <h3>پایتون مقدماتی</h3>
-        <p>دوره آنلاین پلتفرم ایران دیجیتال</p>
-      </div>
-      
-      <div class="cert-card">
-        <!-- عکس مدرک چهارم -->
-        <img src="cert/Certificate-2 (1).jpg" alt="مدرک هوش مصنوعی" class="cert-img">
-        <h3>هوش مصنوعی</h3>
-        <p>دوره آنلاین ۲۰۲۶</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- پروژه‌ها -->
-  <section id="projects" class="container">
-    <h2>پروژه‌های من</h2>
-    <div class="projects-grid">
-      <!-- پروژه 1 -->
-      <div class="project-card">
-        <h3>ربات تلگرام تشخیص احساسات</h3>
-        <p>ربات هوشمندی که احساسات متن فارسی رو تشخیص می‌ده (شاد، غمگین، عصبانی و...).</p>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">Telegram API</span>
-          <span class="tag">Machine Learning</span>
-          <span class="tag">NLP</span>
-        </div>
-        <a href="https://t.me/nlp_mahdiBot" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">مشاهده ربات</a>
-    
+    <section class="section" id="skills">
+      <div class="section-heading"><p class="eyebrow" data-fa="چیزهایی که آموخته‌ام" data-en="WHAT I'VE LEARNED">چیزهایی که آموخته‌ام</p><h2 data-fa="مهارت‌ها و آشنایی‌ها" data-en="Skills & knowledge">مهارت‌ها و آشنایی‌ها</h2><p class="section-desc" data-fa="این فهرست نشان‌دهنده زمینه‌هایی است که با آن‌ها کار یا تمرین کرده‌ام؛ نه ادعای تسلط حرفه‌ای بر همه آن‌ها." data-en="These are areas I've studied or practiced—not a claim of professional mastery.">این فهرست نشان‌دهنده زمینه‌هایی است که با آن‌ها کار یا تمرین کرده‌ام؛ نه ادعای تسلط حرفه‌ای بر همه آن‌ها.</p></div>
+      <div class="skill-grid">
+        <article class="info-card"><span class="card-icon">⌘</span><h3 data-fa="توسعه وب" data-en="Web development">توسعه وب</h3><p>HTML · CSS · JavaScript · Vue.js</p><small data-fa="آشنایی و تجربه پروژه‌ای" data-en="Familiarity and project experience">آشنایی و تجربه پروژه‌ای</small></article>
+        <article class="info-card"><span class="card-icon">{ }</span><h3 data-fa="برنامه‌نویسی و پایتون" data-en="Programming & Python">برنامه‌نویسی و پایتون</h3><p>Python · FastAPI · REST APIs</p><small data-fa="مطالعه و تجربه در پروژه‌های شخصی" data-en="Study and personal project experience">مطالعه و تجربه در پروژه‌های شخصی</small></article>
+        <article class="info-card"><span class="card-icon">✳</span><h3 data-fa="داده و هوش مصنوعی" data-en="Data & AI">داده و هوش مصنوعی</h3><p>Machine Learning · NLP · scikit-learn</p><small data-fa="آشنایی مقدماتی و تجربه آموزشی" data-en="Introductory knowledge and learning experience">آشنایی مقدماتی و تجربه آموزشی</small></article>
+        <article class="info-card"><span class="card-icon">↗</span><h3 data-fa="ابزارهای دیجیتال" data-en="Digital tools">ابزارهای دیجیتال</h3><p>Git · GitHub · GitHub Pages</p><small data-fa="استفاده در تمرین‌ها و پروژه‌ها" data-en="Used for practice and projects">استفاده در تمرین‌ها و پروژه‌ها</small></article>
       </div>
-      
-      <!-- پروژه 2 -->
-      <div class="project-card">
-        <h3>دیپومند</h3>
-        <p>دستیار پزشکی فارسی برای پاسخ به سوالات رایج. تمرکز روی رابط کاربری ساده و تجربه کاربری خوب.</p>
-        <div class="project-tags">
-          <span class="tag">Vue.js</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">CSS</span>
-          <span class="tag">REST API</span>
-        </div>
-        <a href="https://mahdi-malekpour.github.io/deepomand/" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">مشاهده آنلاین</a>
-      </div>
-      
-      <!-- پروژه 3 -->
-      <div class="project-card">
-        <h3>وب‌سایت شخصی</h3>
-        <p>همین سایت! طراحی شده با HTML/CSS خالص، کاملاً ریسپانسیو و سریع.</p>
-        <div class="project-tags">
-          <span class="tag">HTML5</span>
-          <span class="tag">CSS3</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">ریسپانسیو</span>
-        </div>
-      </div>
-      
-      <!-- پروژه 4 -->
-      <div class="project-card">
-        <h3>مدل پیش‌بینی ساده</h3>
-        <p>مدل ماشین لرنینگ برای پیش‌بینی‌های پایه با استفاده از scikit-learn و FastAPI.</p>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">scikit-learn</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">REST</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- تماس -->
-  <section id="contact" class="container">
-    <h2>ارتباط با من</h2>
-    <p style="text-align: center; margin-bottom: 2rem; color: #64748b;">
-      برای همکاری، سوال یا صحبت درباره پروژه‌ها در تماس باشید
-    </p>
-    
-    <div class="contact-links">
-      <div class="contact-item">
-        <div class="contact-icon">
-          <i class="fas fa-envelope"></i>
-        </div>
-        <div>
-          <h4>ایمیل مستقیم</h4>
-          <p><a href="mailto:mahdi.me.14.m@gmail.com">mahdi.me.14.m@gmail.com</a></p>
-        </div>
+    <section class="section" id="experience">
+      <div class="section-heading"><p class="eyebrow" data-fa="کارهایی که انجام داده‌ام" data-en="THINGS I'VE WORKED ON">کارهایی که انجام داده‌ام</p><h2 data-fa="تجربه‌ها و پروژه‌ها" data-en="Experience & projects">تجربه‌ها و پروژه‌ها</h2></div>
+      <div class="project-list">
+        <article class="project-card"><div><span class="project-type" data-fa="پروژه شخصی" data-en="PERSONAL PROJECT">پروژه شخصی</span><h3 data-fa="ربات تلگرام تشخیص احساسات" data-en="Telegram sentiment analysis bot">ربات تلگرام تشخیص احساسات</h3><p data-fa="تجربه‌ای آموزشی برای بررسی احساسات متن فارسی با استفاده از ابزارهای پایتون و پردازش زبان طبیعی." data-en="A learning project exploring sentiment detection in Persian text using Python and natural language processing tools.">تجربه‌ای آموزشی برای بررسی احساسات متن فارسی با استفاده از ابزارهای پایتون و پردازش زبان طبیعی.</p><small>Python · Telegram API · NLP</small></div><span class="project-number">01</span></article>
+        <article class="project-card"><div><span class="project-type" data-fa="پروژه شخصی" data-en="PERSONAL PROJECT">پروژه شخصی</span><h3>Deepomand</h3><p data-fa="تجربه ساخت یک دستیار فارسی برای پاسخ به پرسش‌های رایج پزشکی؛ با تمرکز بر رابط کاربری ساده." data-en="An experiment in building a Persian-language assistant for common health questions, with a focus on a simple user interface.">تجربه ساخت یک دستیار فارسی برای پاسخ به پرسش‌های رایج پزشکی؛ با تمرکز بر رابط کاربری ساده.</p><small>Vue.js · FastAPI · CSS · REST API</small></div><span class="project-number">02</span></article>
+        <article class="project-card"><div><span class="project-type" data-fa="تجربه یادگیری" data-en="LEARNING EXPERIENCE">تجربه یادگیری</span><h3 data-fa="طراحی و انتشار وب‌سایت" data-en="Website design & publishing">طراحی و انتشار وب‌سایت</h3><p data-fa="ساخت و انتشار وب‌سایت‌های ساده با HTML و CSS و آشنایی با میزبانی GitHub Pages." data-en="Building and publishing simple websites with HTML and CSS and learning to use GitHub Pages hosting.">ساخت و انتشار وب‌سایت‌های ساده با HTML و CSS و آشنایی با میزبانی GitHub Pages.</p><small>HTML · CSS · JavaScript · GitHub Pages</small></div><span class="project-number">03</span></article>
       </div>
-      
-      <div class="contact-item">
-        <div class="contact-icon">
-          <i class="fab fa-github"></i>
-        </div>
-        <div>
-          <h4>گیت‌هاب</h4>
-          <p><a href="https://github.com/mahdi-malekpour" target="_blank">github.com/mahdi-malekpour</a></p>
-        </div>
-      </div>
-      
-      <div class="contact-item">
-        <div class="contact-icon">
-          <i class="fab fa-telegram"></i>
-        </div>
-        <div>
-          <h4>تلگرام</h4>
-          <p><a href="https://t.me/Mahdi_88_ai" target="_blank">@Mahdi_88_ai</a></p>
-          <small style="color: #94a3b8;">@Mahdi_88_ai</small>
-        </div>
-      </div>
-      <div class="contact-item">
-  <div class="contact-icon">
-    <i class="fas fa-comment"></i>
-  </div>
-  <div>
-    <h4>روبیکا</h4>
-    <p><a href="https://rubika.ir/frontend_web" target="_blank">@frontend_web</a></p>
-  </div>
-</div>
-      <div class="contact-item">
-        <div class="contact-icon">
-          <i class="fab fa-instagram"></i>
-        </div>
-        <div>
-          <h4>اینستاگرام</h4>
-          <p><a href="https://instagram.com/mahdiimalekpour" target="_blank">@mahdiimalekpour</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- فوتر -->
-  <footer>
-    <div class="container">
-      <h3>محمدمهدی ملک‌پور</h3>
-      <p>توسعه‌دهنده وب و ماشین لرنینگ</p>
-      
-      <div class="social-links">
-        <a href="https://github.com/mahdi-malekpour" class="social-link" target="_blank">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://instagram.com/mahdiimalekpour" class="social-link" target="_blank">
-          <i class="fab fa-instagram"></i>
-        </a>
-        <a href="mailto:mahdi.me.14.m@gmail.com" class="social-link">
-          <i class="fas fa-envelope"></i>
-        </a>
-        <a href="https://t.me/Mahdi_88_ai" class="social-link" target="_blank">
-          <i class="fab fa-telegram"></i>
-        </a>
+    <section class="section" id="certificates">
+      <div class="section-heading"><p class="eyebrow" data-fa="دوره‌ها و گواهی‌ها" data-en="COURSES & CERTIFICATES">دوره‌ها و گواهی‌ها</p><h2 data-fa="مدارک من" data-en="Certificates">مدارک من</h2><p class="section-desc" data-fa="سه گواهی پایان دوره؛ برای مشاهده هر مدرک در اندازه بزرگ‌تر، روی تصویر آن بزنید." data-en="Three course certificates. Select any image to view it larger.">سه گواهی پایان دوره؛ برای مشاهده هر مدرک در اندازه بزرگ‌تر، روی تصویر آن بزنید.</p></div>
+      <div class="certificate-grid">
+        <button class="certificate-card" data-image="assets/certificates/artificial-intelligence-basics.jpg" type="button" aria-label="مشاهده گواهی مبانی هوش مصنوعی">
+          <img class="certificate-image" src="assets/certificates/artificial-intelligence-basics.jpg" alt="گواهی مبانی هوش مصنوعی از UniAthena و Cambridge International Qualifications">
+          <div><h3 data-fa="مبانی هوش مصنوعی" data-en="Basics of Artificial Intelligence">مبانی هوش مصنوعی</h3><p data-fa="UniAthena و Cambridge International Qualifications · فوریه ۲۰۲۶" data-en="UniAthena & Cambridge International Qualifications · February 2026">UniAthena و Cambridge International Qualifications · فوریه ۲۰۲۶</p></div>
+        </button>
+        <button class="certificate-card" data-image="assets/certificates/python-beginner.jpg" type="button" aria-label="مشاهده گواهی پایتون مقدماتی">
+          <img class="certificate-image" src="assets/certificates/python-beginner.jpg" alt="گواهی پایان دوره پایتون مقدماتی از ایران دیجیتال">
+          <div><h3 data-fa="پایتون مقدماتی" data-en="Introduction to Python">پایتون مقدماتی</h3><p data-fa="ایران دیجیتال · نمره ۹۴ از ۱۰۰ · دی ۱۴۰۴ · شناسه استعلام: myyndn" data-en="Iran Digital · Score: 94/100 · January 2026 · ID: myyndn">ایران دیجیتال · نمره ۹۴ از ۱۰۰ · دی ۱۴۰۴ · <a href="https://irandigitalct.ir/verify/myyndn" target="_blank" rel="noreferrer">استعلام</a></p></div>
+        </button>
+        <button class="certificate-card" data-image="assets/certificates/data-science-analytics.jpg" type="button" aria-label="مشاهده گواهی علم داده و تحلیل">
+          <img class="certificate-image" src="assets/certificates/data-science-analytics.jpg" alt="گواهی HP LIFE در دوره Data Science and Analytics">
+          <div><h3 data-fa="علم داده و تحلیل" data-en="Data Science & Analytics">علم داده و تحلیل</h3><p data-fa="HP LIFE / HP Foundation · فوریه ۲۰۲۶" data-en="HP LIFE / HP Foundation · February 2026">HP LIFE / HP Foundation · فوریه ۲۰۲۶</p></div>
+        </button>
       </div>
-      
-      <p style="margin-top: 1.5rem; opacity: 0.8; font-size: 0.9rem;">
-        © ۱۴۰۴
-      </p>
-    </div>
-  </footer>
+      <p class="note" data-fa="تصاویر مدارک همان فایل‌های اصلی ارسالی هستند. گواهی هوش مصنوعی دارای QR برای بررسی اصالت و گواهی ایران دیجیتال دارای شناسه پیگیری است." data-en="Original certificate images are displayed. The AI certificate includes a QR code for authenticity checks, and the Iran Digital certificate includes a verification ID.">تصاویر مدارک همان فایل‌های اصلی ارسالی هستند. گواهی هوش مصنوعی دارای QR برای بررسی اصالت و گواهی ایران دیجیتال دارای شناسه پیگیری است.</p>
+    </section>
 
-  <script>
-    // اسکرول نرم برای لینک‌ها
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        if(targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if(targetElement) {
-          window.scrollTo({
-            top: targetElement.offsetTop - 80,
-            behavior: 'smooth'
-          });
-        }
-      });
-    });
-    
-    // تگ‌های مهارت‌ها روی موبایل بهتر نمایش داده بشن
-    function adjustSkillTags() {
-      const skillTags = document.querySelectorAll('.skill-tags');
-      if(window.innerWidth < 768) {
-        skillTags.forEach(tags => {
-          tags.style.justifyContent = 'center';
-        });
-      }
-    }
-    
-    // اجرا هنگام لود و تغییر سایز
-    window.addEventListener('load', adjustSkillTags);
-    window.addEventListener('resize', adjustSkillTags);
-  </script>
+    <section class="section interests">
+      <div class="section-heading"><p class="eyebrow" data-fa="موضوعات مورد علاقه" data-en="TOPICS I FOLLOW">موضوعات مورد علاقه</p><h2 data-fa="علاقه‌مندی‌ها" data-en="Interests">علاقه‌مندی‌ها</h2></div>
+      <div class="interest-tags"><span data-fa="اقتصاد" data-en="Economics">اقتصاد</span><span data-fa="مدیریت" data-en="Management">مدیریت</span><span data-fa="تجارت" data-en="Commerce">تجارت</span><span data-fa="فناوری" data-en="Technology">فناوری</span><span data-fa="یادگیری مهارت‌های تازه" data-en="Learning new skills">یادگیری مهارت‌های تازه</span><span data-fa="بازارهای مالی" data-en="Financial markets">بازارهای مالی</span></div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="contact-box"><div><p class="eyebrow" data-fa="در ارتباط باشیم" data-en="LET'S CONNECT">در ارتباط باشیم</p><h2 data-fa="راه‌های ارتباطی" data-en="Contact">راه‌های ارتباطی</h2><p data-fa="برای گفت‌وگو، پرسش یا ارتباط درباره پروژه‌ها می‌توانی از راه‌های زیر پیام بدهی." data-en="For a conversation, a question, or to discuss projects, feel free to reach out through the links below.">برای گفت‌وگو، پرسش یا ارتباط درباره پروژه‌ها می‌توانی از راه‌های زیر پیام بدهی.</p></div><div class="contact-links"><a href="mailto:mahdi.me.14.m@gmail.com">Email <span>↗</span></a><a href="https://github.com/mahdi-malekpour" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href="https://t.me/mahdi_mkpr" target="_blank" rel="noreferrer">Telegram <span>↗</span></a><a href="https://www.instagram.com/mahdiimalekpour" target="_blank" rel="noreferrer">Instagram <span>↗</span></a></div></div>
+    </section>
+  </main>
+
+  <footer><span data-fa="مهدی ملک‌پور" data-en="Mahdi Malekpour">مهدی ملک‌پور</span><span data-fa="ساخته‌شده با سادگی و صداقت." data-en="Made with simplicity and honesty.">ساخته‌شده با سادگی و صداقت.</span><span>© <span id="year"></span></span></footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button><img id="lightboxImage" alt="تصویر مدرک"></div>
+  <script src="script.js"></script>
 </body>
 </html>
